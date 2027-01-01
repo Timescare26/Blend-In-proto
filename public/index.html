@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Blend In</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;800&display=swap" rel=stylesheet>
+<style>body{margin:0;overflow:hidden;background:#27304f;color:#f6e9d8;font:16px 'Bricolage Grotesque',sans-serif}
+#menu{position:fixed;inset:0;padding:8vh 6vw;overflow:auto;background:linear-gradient(90deg,#1b2340ee 35%,#1b234022)}
+h1{font-size:clamp(56px,11vw,150px);line-height:.85;margin:0 0 24px;width:3ch}
+button,input,select{font:inherit;padding:10px 16px;margin:4px 4px 4px 0;border:1px solid #f2a65a;background:#1b2340;color:inherit}button{cursor:pointer}button:hover,button:focus-visible{background:#f2a65a;color:#1b2340}
+#hud{position:fixed;left:16px;top:12px;text-shadow:0 1px 4px #000;pointer-events:none;white-space:pre-line}
+#note{position:fixed;bottom:24px;width:100%;text-align:center;text-shadow:0 1px 4px #000;pointer-events:none}
+#hud:not(:empty){background:#121830cc;padding:12px 16px;border-left:4px solid #f2a65a;border-radius:8px;line-height:1.6;font-variant-numeric:tabular-nums}
+#net{background:#121830cc;padding:4px 12px;border-radius:99px;font-size:13px}#net:empty{display:none}
+button,input,select{border-radius:8px;transition:background .15s,transform .15s}button:hover{transform:translateY(-2px)}
+#pub{background:#f2a65a;color:#1b2340;font-weight:800}
+#lob{max-width:460px;background:#121830e6;padding:4px 20px 16px;border-radius:12px}#info{line-height:1.7}</style>
+<div id=menu><h1>BLEND IN</h1><div id=home><input id=name placeholder="Your name" maxlength=16><select id=coat aria-label="Coat colour"></select><select id=quality aria-label=Graphics><option value=0>Low graphics<option value=1>Medium graphics<option value=2>High graphics</select><br>
+<button id=pub>Quick join</button><button id=priv>Create party</button><br><input id=code placeholder="Party password" maxlength=5><button id=join>Join party</button>
+<p>WASD move, Shift run, Z change into an animal, X turn human, C crouch or slide while sprinting, Space jump (hold Shift and W beside a wall to wall run, Space again to kick off), Q dash, 1 draw or holster, click to fire, hold right mouse to aim, R reload, E sit, F check phone, G chat, M mute, V change view.<p>Your one pistol can cost you: a fourth civilian disqualifies you.</div>
+<div id=lob hidden><p id=info></p><button id=invite hidden>Copy invite link</button><label>Start as <select id=form><option value=0>Human</option><option value=1>Pigeon</option><option value=2>Dog</option><option value=3>Cat</option><option value=4>Snake</option><option value=5>Donkey</option></select></label><br><button id=start hidden>Start match</button><button id=leave>Leave</button></div></div>
+<div id=net style="position:fixed;right:12px;top:10px;text-shadow:0 1px 4px #000;pointer-events:none"></div><div id=cross hidden style="position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 3px #000;pointer-events:none"></div><progress id=stam max=100 value=100 hidden aria-label=Stamina style="position:fixed;left:50%;bottom:56px;width:220px;margin-left:-110px;height:8px;accent-color:#f2a65a;pointer-events:none"></progress><div id=vig style="position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse,transparent 55%,#000a 100%)"></div><div id=hud></div><div id=note></div>
+<script>onerror=m=>{document.getElementById('note').textContent='Something went wrong: '+m};
+if(location.protocol==='file:')document.getElementById('note').textContent='Do not open this file directly. Run BlendIn.exe or npm start, then open http://localhost:2567'</script>
+<script src="colyseus.js"></script><script src="mapgen.js"></script><script type=module src=game.js></script>
