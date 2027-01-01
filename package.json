@@ -20,6 +20,7 @@
   "assets": [
    "public/**/*",
    "node_modules/three/build/**/*",
+   "node_modules/three/examples/jsm/**/*",
    "node_modules/colyseus.js/dist/**/*"
   ]
  }

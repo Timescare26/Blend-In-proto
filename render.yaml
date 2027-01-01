@@ -3,6 +3,6 @@ services:
     name: blend-in
     runtime: node
     plan: free
-    buildCommand: npm ci
+    buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
