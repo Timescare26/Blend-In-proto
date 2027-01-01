@@ -1,0 +1,26 @@
+{
+ "name": "blend-in",
+ "private": true,
+ "engines": {
+  "node": "22.x"
+ },
+ "scripts": {
+  "start": "node server.js",
+  "exe": "npx -y esbuild@0.24.0 server.js --bundle --platform=node --outfile=build.js && npx -y @yao-pkg/pkg@6.3.0 . --targets node22-win-x64 --no-bytecode --public-packages \"*\" --public --output BlendIn.exe"
+ },
+ "dependencies": {
+  "colyseus": "0.15.57",
+  "@colyseus/ws-transport": "0.15.3",
+  "colyseus.js": "0.15.28",
+  "express": "4.21.2",
+  "three": "0.160.0"
+ },
+ "bin": "build.js",
+ "pkg": {
+  "assets": [
+   "public/**/*",
+   "node_modules/three/build/**/*",
+   "node_modules/colyseus.js/dist/**/*"
+  ]
+ }
+}
